@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Shopping Cart - Akhila Store">
+
+    <meta name="author"
+        content="Soma Akhila">
+
+    <title>Shopping Cart | Akhila Store</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ==========================
+         NAVIGATION
+    =========================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <h2 class="logo">
+
+                🛍 Akhila Store
+
+            </h2>
+
+            <ul class="nav-links">
+
+                <li>
+
+                    <a href="index.html">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="products.html">
+
+                        Products
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="cart.html">
+
+                        Cart
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- ==========================
+         CART SECTION
+    =========================== -->
+
+    <section class="cart">
+
+        <h1>
+
+            🛒 Shopping Cart
+
+        </h1>
+
+        <br>
+
+        <div id="cartItems">
+
+            <!-- Cart Items will be displayed here -->
+
+        </div>
+
+        <div class="total">
+
+            Total:
+            <span id="totalPrice">
+
+                ₹0
+
+            </span>
+
+        </div>
+
+        <br>
+
+        <button
+            id="checkoutBtn"
+            style="padding:15px 25px;
+                   background:#2563eb;
+                   color:white;
+                   border:none;
+                   border-radius:8px;
+                   cursor:pointer;
+                   font-size:16px;">
+
+            Proceed to Checkout
+
+        </button>
+
+    </section>
+
+    <!-- ==========================
+         FOOTER
+    =========================== -->
+
+    <footer>
+
+        <p>
+
+            © 2026 Soma Akhila
+
+        </p>
+
+        <p>
+
+            GitHub:
+
+            <a
+                href="https://github.com/Akhila5599"
+                target="_blank">
+
+                Akhila5599
+
+            </a>
+
+        </p>
+
+    </footer>
+
+    <!-- ==========================
+         JAVASCRIPT FILES
+    =========================== -->
+
+    <script src="products.js"></script>
+
+    <script src="script.js"></script>
+
+    <script>
+
+        document.getElementById("checkoutBtn").addEventListener("click", function () {
+
+            if (localStorage.getItem("cart") === null ||
+                JSON.parse(localStorage.getItem("cart")).length === 0) {
+
+                alert("Your cart is empty!");
+
+            }
+
+            else {
+
+                alert("Thank you for shopping at Akhila Store!");
+
+                localStorage.removeItem("cart");
+
+                location.reload();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
